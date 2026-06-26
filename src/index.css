@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Count Down design system. Black / Yellow / White. All colors HSL. */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 7%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+
+    /* Count Down ink black */
+    --primary: 0 0% 8%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Count Down golden yellow */
+    --secondary: 44 89% 58%;
+    --secondary-foreground: 0 0% 8%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 44 89% 58%;
+    --accent-foreground: 0 0% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 88%;
+    --ring: 44 89% 52%;
+
+    --radius: 0.5rem;
+
+    /* Brand tokens */
+    --cd-yellow: 44 92% 56%;
+    --cd-yellow-deep: 40 90% 50%;
+    --cd-ink: 0 0% 8%;
+    --cd-paper: 40 30% 97%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Archivo", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: hsl(var(--cd-yellow));
+    color: hsl(var(--cd-ink));
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: "Anton", "Archivo", sans-serif;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .font-condensed {
+    font-family: "Bebas Neue", "Anton", sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  /* Hand-drawn yellow highlight stroke under headings */
+  .cd-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .cd-underline::after {
+    content: "";
+    position: absolute;
+    left: -2%;
+    bottom: 0.04em;
+    width: 104%;
+    height: 0.34em;
+    background: hsl(var(--cd-yellow));
+    border-radius: 40% 60% 55% 45% / 60% 50% 60% 40%;
+    z-index: -1;
+    transform: rotate(-1deg);
+  }
+
+  .cd-tape {
+    background: hsl(var(--cd-yellow));
+    color: hsl(var(--cd-ink));
+    transform: rotate(-1.2deg);
+    display: inline-block;
+  }
+
+  .cd-grid-paper {
+    background-color: hsl(var(--cd-paper));
+    background-image:
+      linear-gradient(hsl(0 0% 0% / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(0 0% 0% / 0.04) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  .cd-dotted-frame {
+    background-image: repeating-linear-gradient(
+      90deg,
+      hsl(var(--cd-yellow)) 0,
+      hsl(var(--cd-yellow)) 12px,
+      transparent 12px,
+      transparent 22px
+    );
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .shadow-hard {
+    box-shadow: 6px 6px 0 0 hsl(var(--cd-ink));
+  }
+  .shadow-hard-sm {
+    box-shadow: 4px 4px 0 0 hsl(var(--cd-ink));
+  }
+  .shadow-hard-yellow {
+    box-shadow: 6px 6px 0 0 hsl(var(--cd-yellow));
+  }
+}
+
+@keyframes cd-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: cd-marquee 52s linear infinite;
+  will-change: transform;
+}
+
+@keyframes cd-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+.animate-float {
+  animation: cd-float 5s ease-in-out infinite;
+}
+
+@keyframes cd-pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: cd-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes cd-tick {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(8deg);
+  }
+  75% {
+    transform: rotate(-8deg);
+  }
+}
+.animate-tick {
+  animation: cd-tick 2.2s ease-in-out infinite;
+  transform-origin: center;
+}
